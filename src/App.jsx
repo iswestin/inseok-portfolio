@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const ASSETS = {
   resume: "/assets/Inseok_Seo_Resume_2026.pdf",
   policyPdf: "/assets/PolicyMakers.pdf",
