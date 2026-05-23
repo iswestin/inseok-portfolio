@@ -1,11 +1,12 @@
-import { useState } from "react";
-
 const ASSETS = {
-  resume: "sandbox:/mnt/data/Inseok%20Westin%20Seo%20(1)(5).pdf",
-  policyPdf: "sandbox:/mnt/data/PolicyMakers(2).pdf",
-  corporatePdf: "sandbox:/mnt/data/Corporations(2).pdf",
-  publicPdf: "sandbox:/mnt/data/General%20Public(2).pdf",
-  strategyPdf: "sandbox:/mnt/data/Policy%20Deliverable(2).pdf",
+  resume: "/assets/Inseok_Seo_Resume_2026.pdf",
+  policyPdf: "/assets/PolicyMakers.pdf",
+  corporatePdf: "/assets/Corporations.pdf",
+  publicPdf: "/assets/General Public.pdf",
+  strategyPdf: "/assets/Policy Deliverable.pdf",
+
+  video1: "/assets/SFV.MOV",
+  video2: "/assets/SFV2.MOV",
 };
 
 const projects = [
