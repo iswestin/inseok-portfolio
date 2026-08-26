@@ -1,16 +1,26 @@
-# React + Vite
+# Inseok Westin Seo — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Supplementary archive of selected UC Berkeley coursework, analytical models, research proposals, and collaborative project deliverables. Professional experience remains documented in the linked resume.
 
-Currently, two official plugins are available:
+Live site: [inseok-portfolio.vercel.app](https://inseok-portfolio.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local development
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create a production build with `npm run build` and check the source with `npm run lint`.
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/App.jsx` — page content, case-study data, and interactions
+- `src/index.css` — Tailwind CSS entry point
+- `public/assets` — resume, project PDFs, and video deliverables
+
+## Content updates
+
+- Replace the resume PDF at `public/assets/Inseok_Seo_Resume_2026.pdf` when the new resume is ready.
+- Keep academic projections labeled as modeled or simulated results.
+- Separate individual contributions from team outputs in every collaborative project.

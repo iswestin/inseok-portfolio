@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ASSETS = {
   resume: "/assets/Inseok_Seo_Resume_2026.pdf",
@@ -11,6 +11,30 @@ const ASSETS = {
   video2: "/assets/SFV2.MOV",
 };
 
+const projectVideos = [
+  {
+    title: "Food Choices & Rainforest Loss",
+    description: "How food-system demand connects everyday consumption to land-use pressure in the Amazon.",
+    src: ASSETS.video1,
+  },
+  {
+    title: "Biodiversity Loss & Irreversibility",
+    description: "Why species loss and ecosystem change become harder to reverse over time.",
+    src: ASSETS.video2,
+  },
+];
+
+const CASE_STUDY_HASH = "#case-study/";
+
+function projectIdFromHash() {
+  if (typeof window === "undefined" || !window.location.hash.startsWith(CASE_STUDY_HASH)) {
+    return null;
+  }
+
+  const projectId = window.location.hash.slice(CASE_STUDY_HASH.length);
+  return Object.prototype.hasOwnProperty.call(caseStudies, projectId) ? projectId : null;
+}
+
 const projects = [
   {
     title: "GrapeCrave Business Plan",
@@ -19,7 +43,7 @@ const projects = [
       "Modeled pricing, revenue projections, and funding logic for a simulated premium culinary wine concept.",
     tags: ["Product Strategy", "Financial Modeling", "Go-to-Market"],
     caseStudy: "grapecrave",
-    highlight: "Featured · Product Strategy",
+    highlight: "Course Simulation",
     format: "Academic Venture Simulation",
   },
   {
@@ -29,7 +53,7 @@ const projects = [
       "Used Python and OLS diagnostics to identify significant economic and seasonal drivers of cement price growth.",
     tags: ["Python", "Regression", "Data Visualization"],
     caseStudy: "cement",
-    highlight: "Featured · Analytics",
+    highlight: "Econometrics",
     format: "Academic Econometrics Project",
   },
   {
@@ -39,7 +63,7 @@ const projects = [
       "Modeled climate damages and SCC outcomes through Excel-based scenario and sensitivity analysis.",
     tags: ["Excel Modeling", "Scenario Analysis", "SCC"],
     caseStudy: "climate",
-    highlight: "Featured · Modeling",
+    highlight: "Excel Modeling",
     format: "Climate Economics Modeling Exercise",
   },
   {
@@ -152,11 +176,11 @@ function Header() {
         <a href="#home" className="text-sm font-bold tracking-[0.2em] text-slate-900">
           INSEOK SEO
         </a>
-        <div className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
-          <a className="transition hover:text-emerald-800" href="#featured-project">Flagship Project</a>
-          <a className="transition hover:text-emerald-800" href="#case-studies">Case Studies</a>
-          <a className="transition hover:text-emerald-800" href="#capabilities">Project Skills</a>
-          <a className="transition hover:text-emerald-800" href="#contact">Connect</a>
+        <div className="hidden items-center gap-7 text-sm font-medium text-slate-600 lg:flex">
+          <a className="transition hover:text-emerald-800" href="#featured-project">Featured Collaboration</a>
+          <a className="transition hover:text-emerald-800" href="#case-studies">Course Projects</a>
+          <a className="transition hover:text-emerald-800" href="#capabilities">Skills Applied</a>
+          <a className="transition hover:text-emerald-800" href="#contact">Professional Profile</a>
         </div>
         <a
           href={ASSETS.resume}
@@ -178,35 +202,37 @@ function Hero() {
       <div className="relative mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.02fr_0.98fr] lg:px-8">
         <div>
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-emerald-800">
-            UC Berkeley · Environmental Economics & Policy
+            UC Berkeley · Selected Academic Work
           </p>
           <h1 className="max-w-2xl text-5xl font-semibold leading-[1.08] tracking-tight text-slate-950 sm:text-6xl">
-            Data, strategy, and sustainability
-            <span className="text-emerald-800"> translated into action.</span>
+            Academic projects,
+            <span className="text-emerald-800"> documented beyond the résumé.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
-            I turn data, research, and complex sustainability challenges into product-oriented strategy, analytical insights, and clear communication.
+            A supplementary archive of course projects, research proposals, and collaborative work completed while studying Environmental Economics & Policy at UC Berkeley.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a
-              href="#featured-project"
+              href="#case-studies"
               className="inline-flex items-center gap-2 rounded-full bg-emerald-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
             >
-              Explore NASA Project <span>→</span>
+              Browse Academic Projects <span>→</span>
             </a>
             <a
-              href="#case-studies"
+              href={ASSETS.resume}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-700 hover:text-emerald-900"
             >
-              Browse Case Studies <span>→</span>
+              View Professional Resume <span>↗</span>
             </a>
           </div>
           <div className="mt-12 grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 border-t border-slate-200 pt-6 sm:grid-cols-4">
             {[
-              ["Portfolio", "7 projects"],
-              ["Focus", "Data + Strategy"],
-              ["Toolkit", "Python + Excel"],
-              ["Degree", "B.S., EEP"],
+              ["Collection", "7 academic projects"],
+              ["Project Types", "Course + research"],
+              ["Methods", "Python + Excel + OLS"],
+              ["Program", "B.S., EEP"],
             ].map(([label, value]) => (
               <div key={label}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>
@@ -220,8 +246,8 @@ function Hero() {
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-emerald-50 p-2 text-emerald-900">🛰️</div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Flagship Project</p>
-                <p className="mt-0.5 text-xs font-semibold text-slate-800">UC Berkeley × NASA Ames & JPL</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Featured Collaboration</p>
+                <p className="mt-0.5 text-xs font-semibold text-slate-800">UC Berkeley course project · NASA researchers</p>
               </div>
             </div>
           </div>
@@ -250,17 +276,17 @@ function NasaProject() {
   return (
     <section id="featured-project" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <SectionLabel>Flagship Project</SectionLabel>
+        <SectionLabel>Featured Academic Collaboration</SectionLabel>
         <div className="grid gap-8 lg:grid-cols-[0.68fr_0.32fr]">
           <div>
             <h2 className="text-4xl font-semibold tracking-tight text-slate-950">
               NASA Earth Science Project
             </h2>
             <p className="mt-3 text-sm font-semibold text-emerald-800">
-              UC Berkeley × NASA Ames & JPL · Student Project Lead, Storytelling & Communication
+              UC Berkeley course project with researchers from NASA Ames & JPL · Data Synthesis & Storytelling Lead · Spring 2026
             </p>
             <p className="mt-6 max-w-3xl text-base leading-8 text-slate-600">
-              Contributed to the core narrative and content direction for a collaborative UC Berkeley × NASA Earth Science project, translating scientific evidence on Amazon biodiversity loss and livestock-driven land-use change into clear policy, business, and public-facing communication.
+              Selected for a competitive five-person course project translating scientific and economic evidence on Amazon biodiversity loss and livestock-driven land-use change into policy, business, and public-facing communication.
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {["Narrative Strategy", "Audience One-Pagers", "Policy Framework", "Video Direction"].map((output) => (
@@ -269,14 +295,14 @@ function NasaProject() {
             </div>
           </div>
           <div className="rounded-3xl border border-slate-200 bg-stone-50 p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Project Snapshot</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Academic Project Context</p>
             <dl className="mt-5 space-y-4 text-sm">
               {[
-                ["Focus", "Amazon biodiversity + land use"],
-                ["Audiences", "Policy, business, public"],
+                ["Project Type", "Collaborative course project"],
+                ["Team", "5 students + researchers"],
+                ["Term", "Spring 2026"],
                 ["Outputs", "One-pagers + strategy + videos"],
-                ["Skills", "Synthesis + policy framing"],
-                ["Status", "Collaborative project"],
+                ["My Focus", "Synthesis + storytelling"],
               ].map(([term, desc]) => (
                 <div key={term} className="flex justify-between gap-4 border-b border-slate-200 pb-3 last:border-0 last:pb-0">
                   <dt className="font-medium text-slate-400">{term}</dt>
@@ -291,7 +317,7 @@ function NasaProject() {
           onClick={() => setOpen(!open)}
           className="mt-10 inline-flex items-center gap-2 rounded-full bg-emerald-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
         >
-          {open ? "Close Details" : "View Project Deliverables"}
+          {open ? "Close Details" : "View Student Project Deliverables"}
           <span>{open ? "↑" : "↓"}</span>
         </button>
 
@@ -345,13 +371,13 @@ function NasaProject() {
             </div>
 
             <div className="rounded-3xl border border-amber-100 bg-amber-50/70 p-5 text-sm leading-7 text-amber-900">
-              Note: NASA project materials were developed through a collaborative student-researcher workflow. Future use or implementation of these outputs may continue to evolve.
+              Academic context: These materials were developed through a collaborative student-researcher workflow and are presented as student project outputs, not as official NASA policy or implementation.
             </div>
 
             <div className="grid gap-8 lg:grid-cols-[0.38fr_0.62fr]">
               <div className="rounded-3xl border border-slate-200 p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">03 · Policy Strategy Work</p>
-                <h3 className="mt-3 text-2xl font-semibold text-slate-950">Policy recommendations framework</h3>
+                <h3 className="mt-3 text-2xl font-semibold text-slate-950">Student policy recommendations framework</h3>
                 <div className="mt-6 space-y-4">
                   {[
                     "Redirect agricultural credit toward low-carbon livestock practices",
@@ -372,12 +398,27 @@ function NasaProject() {
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">04 · Short-Form Videos</p>
                 <h3 className="mt-3 text-2xl font-semibold">Visual storytelling outputs</h3>
                 <p className="mt-3 text-sm leading-7 text-emerald-100">Short-form narratives designed to translate biodiversity evidence into direct, public-facing communication.</p>
-                <div className="mt-6 space-y-3">
-                  {["Food Choices & Rainforest Loss", "Biodiversity Loss & Irreversibility"].map((title) => (
-                    <div key={title} className="rounded-2xl border border-emerald-800 bg-emerald-900/45 p-4">
-                      <p className="text-sm font-semibold text-white">{title}</p>
-                      <p className="mt-1 text-xs text-emerald-200">Video deliverable · Preview to be connected in final asset pass</p>
-                    </div>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {projectVideos.map((video) => (
+                    <article key={video.title} className="overflow-hidden rounded-2xl border border-emerald-800 bg-emerald-900/45">
+                      <video
+                        className="aspect-video w-full bg-slate-950 object-contain"
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={video.title}
+                      >
+                        <source src={video.src} />
+                        Your browser does not support embedded video. You can still open the source file directly.
+                      </video>
+                      <div className="p-4">
+                        <p className="text-sm font-semibold text-white">{video.title}</p>
+                        <p className="mt-2 text-xs leading-5 text-emerald-200">{video.description}</p>
+                        <a href={video.src} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-white">
+                          Open video <span>↗</span>
+                        </a>
+                      </div>
+                    </article>
                   ))}
                 </div>
               </div>
@@ -412,6 +453,7 @@ const caseStudies = {
     tags: ["Excel", "Carbon Cycle", "Marginal Damage", "Monte Carlo", "Discounting"],
     metrics: [["Monte Carlo Runs", "1,000"], ["Expected SCC", "$53.27/tCO₂"], ["Monte Carlo Range", "$2.89–$127.24"], ["Discount-Rate Range", "$16.76–$164.96"]],
     snapshotLabel: "Model Outputs",
+    statusNote: "All values shown are outputs from an academic course model under stated assumptions, not observed market prices.",
     takeaway: "Course-model outputs demonstrate how uncertainty and discounting can materially change estimated climate damages and carbon valuations.",
   },
   grapecrave: {
@@ -423,7 +465,8 @@ const caseStudies = {
     contribution: "Developed the financing and budget component, linking pricing, channel assumptions, revenue forecasts, margins, and startup funding needs.",
     tags: ["Pricing Model", "Sales Forecast", "Financial Modeling", "Convertible Note"],
     metrics: [["Year 1 Revenue", "$103.8K"], ["Year 3 Revenue", "$409.5K"], ["Year 3 EBITDA", "-$25.6K"], ["Gross Margin", "≈67%"]],
-    snapshotLabel: "Projected Financial Snapshot",
+    snapshotLabel: "Projected Financial Model · Course Simulation",
+    statusNote: "All financial figures are projected outputs from an academic course simulation, not realized business performance.",
     takeaway: "The submitted business plan models 1L and 3L bag-in-box formats at $8 and $26.50 retail pricing and proposes a $500K convertible note raise. Figures are projected course-model outputs, not realized results.",
   },
   napa: {
@@ -449,6 +492,7 @@ const caseStudies = {
     tags: ["Research Design", "Urban Ecology", "PM Exposure", "Green Infrastructure"],
     metrics: [["Study Species", "London plane tree"], ["Proposed Sample", "n = 30 trees"], ["Distance Gradient", "3 categories"], ["Outcomes", "PM + condition"]],
     snapshotLabel: "Proposed Study Design",
+    statusNote: "This project presents a proposed field-study design. No field results or causal findings are reported.",
     takeaway: "Urban trees can provide air-quality benefits while also experiencing chronic roadside stress. The proposed design evaluates whether proximity to traffic is associated with greater particulate accumulation and lower visible condition, while recording potential confounders such as traffic intensity, pavement adjacency, soil condition, and canopy openness.",
   },
   laPolicy: {
@@ -467,7 +511,27 @@ const caseStudies = {
 
 function CaseStudyModal({ projectId, onClose }) {
   const study = caseStudies[projectId];
+  const closeButtonRef = useRef(null);
 
+  useEffect(() => {
+    if (!study) return undefined;
+
+    const previouslyFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus?.();
+    };
+  }, [onClose, study]);
 
   if (!study) return null;
 
@@ -479,15 +543,16 @@ function CaseStudyModal({ projectId, onClose }) {
       <div
         role="dialog"
         aria-modal="true"
+        aria-labelledby={`case-study-title-${projectId}`}
         onClick={(event) => event.stopPropagation()}
         className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-[2rem] bg-white shadow-2xl"
       >
         <div className="sticky top-0 z-10 flex items-start justify-between gap-6 border-b border-slate-200 bg-white/95 px-7 py-6 backdrop-blur sm:px-9">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">{study.eyebrow}</p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950 sm:text-3xl">{study.title}</h3>
+            <h3 id={`case-study-title-${projectId}`} className="mt-2 text-2xl font-semibold text-slate-950 sm:text-3xl">{study.title}</h3>
           </div>
-          <button type="button" aria-label="Close case study" onClick={onClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 text-xl text-slate-500 transition hover:border-slate-400 hover:text-slate-900">×</button>
+          <button ref={closeButtonRef} type="button" aria-label="Close case study" onClick={onClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 text-xl text-slate-500 transition hover:border-slate-400 hover:text-slate-900">×</button>
         </div>
         <div className="space-y-7 px-7 py-8 sm:px-9">
           <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
@@ -502,6 +567,11 @@ function CaseStudyModal({ projectId, onClose }) {
               <div className="mt-5 flex flex-wrap gap-2">{study.tags.map((item) => <Tag key={item}>{item}</Tag>)}</div>
             </div>
           </div>
+          {study.statusNote && (
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-950">
+              <span className="font-semibold">Academic context:</span> {study.statusNote}
+            </div>
+          )}
           <div className="rounded-3xl bg-slate-950 p-7 text-white">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">{study.snapshotLabel || "Project Snapshot"}</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-4">
@@ -521,18 +591,32 @@ function CaseStudyModal({ projectId, onClose }) {
 }
 
 function SelectedProjects() {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(projectIdFromHash);
+
+  useEffect(() => {
+    const syncProjectWithUrl = () => setSelectedProject(projectIdFromHash());
+    window.addEventListener("hashchange", syncProjectWithUrl);
+    return () => window.removeEventListener("hashchange", syncProjectWithUrl);
+  }, []);
+
+  const closeProject = () => {
+    setSelectedProject(null);
+    if (window.location.hash.startsWith(CASE_STUDY_HASH)) {
+      window.history.pushState(null, "", "#case-studies");
+    }
+  };
+
   return (
     <section id="case-studies" className="scroll-mt-16 bg-stone-50 py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <SectionLabel>Case Studies</SectionLabel>
+        <SectionLabel>Academic Project Archive</SectionLabel>
         <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
-          <h2 className="max-w-xl text-4xl font-semibold tracking-tight text-slate-950">Selected projects across analysis, strategy, and sustainability.</h2>
-          <p className="max-w-md text-sm leading-7 text-slate-500">Project-based evidence of analytical, strategic, and environmental research capabilities developed through UC Berkeley coursework and collaborative research projects.</p>
+          <h2 className="max-w-xl text-4xl font-semibold tracking-tight text-slate-950">Coursework, models, and research proposals.</h2>
+          <p className="max-w-md text-sm leading-7 text-slate-500">Each entry documents the academic context, analytical question, method, individual contribution, and course output. Modeled and proposed results are labeled explicitly.</p>
         </div>
         <div>
           <div className="mb-5 flex items-center gap-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Featured for Product & Analytics Review</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Quantitative & Business Coursework</p>
             <div className="h-px flex-1 bg-slate-200" />
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -546,16 +630,16 @@ function SelectedProjects() {
                 <p className="mt-2 text-xs font-medium uppercase tracking-[0.13em] text-slate-400">{project.format}</p>
                 <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">{project.summary}</p>
                 <div className="mt-5 flex flex-wrap gap-2">{project.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-                <button type="button" onClick={() => setSelectedProject(project.caseStudy)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
-                  View Case Study <span>→</span>
-                </button>
+                <a href={`${CASE_STUDY_HASH}${project.caseStudy}`} onClick={() => setSelectedProject(project.caseStudy)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
+                  View Academic Project <span>→</span>
+                </a>
               </article>
             ))}
           </div>
         </div>
         <div className="mt-12">
           <div className="mb-5 flex items-center gap-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Additional Sustainability & Research Projects</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Policy & Research Coursework</p>
             <div className="h-px flex-1 bg-slate-200" />
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -566,15 +650,15 @@ function SelectedProjects() {
                 <p className="mt-2 text-xs font-medium uppercase tracking-[0.13em] text-slate-400">{project.format}</p>
                 <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">{project.summary}</p>
                 <div className="mt-5 flex flex-wrap gap-2">{project.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-                <button type="button" onClick={() => setSelectedProject(project.caseStudy)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
-                  View Case Study <span>→</span>
-                </button>
+                <a href={`${CASE_STUDY_HASH}${project.caseStudy}`} onClick={() => setSelectedProject(project.caseStudy)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
+                  View Academic Project <span>→</span>
+                </a>
               </article>
             ))}
           </div>
         </div>
       </div>
-      {selectedProject && <CaseStudyModal projectId={selectedProject} onClose={() => setSelectedProject(null)} />}
+      {selectedProject && <CaseStudyModal projectId={selectedProject} onClose={closeProject} />}
     </section>
   );
 }
@@ -583,10 +667,10 @@ function Capabilities() {
   return (
     <section id="capabilities" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <SectionLabel>Project Skills</SectionLabel>
+        <SectionLabel>Skills Applied in Coursework</SectionLabel>
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <h2 className="max-w-xl text-4xl font-semibold tracking-tight text-slate-950">Capabilities demonstrated through project evidence.</h2>
-          <p className="max-w-md text-sm leading-7 text-slate-500">Each capability is connected to completed analytical, strategic, or research-based work shown above.</p>
+          <h2 className="max-w-xl text-4xl font-semibold tracking-tight text-slate-950">Methods used across the project archive.</h2>
+          <p className="max-w-md text-sm leading-7 text-slate-500">These skills show how coursework was approached and documented. Professional experience and current responsibilities remain in the résumé.</p>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {capabilities.map((capability) => {
@@ -618,21 +702,21 @@ function Contact() {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">Connect</p>
-            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight">Project work at the intersection of data, strategy, and sustainability.</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">Professional Profile</p>
+            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight">For professional experience, view my résumé.</h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-emerald-100">
-              Inseok Westin Seo · UC Berkeley graduate in Environmental Economics & Policy · Interested in opportunities where analytical insight supports product, business, or sustainability decisions.
+              This site documents selected UC Berkeley academic work. My résumé contains current business development, market intelligence, operations, and leadership experience.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="mailto:insfeb01@gmail.com" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-50"><span>✉</span> Email</a>
+            <a href={ASSETS.resume} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-50"><span>↗</span> Professional Resume</a>
+            <a href="mailto:insfeb01@gmail.com" className="inline-flex items-center gap-2 rounded-full border border-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:border-emerald-400"><span>✉</span> Email</a>
             <a href="https://linkedin.com/in/insseo" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:border-emerald-400"><span>↗</span> LinkedIn</a>
-            <a href={ASSETS.resume} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:border-emerald-400"><span>↗</span> View Resume</a>
           </div>
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-emerald-900 pt-6 text-xs text-emerald-300">
           <p>© 2026 Inseok Westin Seo</p>
-          <p>Data · Strategy · Sustainability · Communication</p>
+          <p>Selected academic work · UC Berkeley EEP</p>
         </div>
       </div>
     </section>
